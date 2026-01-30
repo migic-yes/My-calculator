@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simple Calculator </title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      font-family: Arial, sans-serif;
+      color:white;
+      background: #2c2c2c;
+    }
+    .calculator {
+      width: 280px;
+      height: auto;
+        background: #fff;
+      padding: 20px;
+      border-radius: 25px;
+      box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+    }
+    .display {
+      width: 100%;
+      height: 50px;
+      margin-bottom: 15px;
+      background: #322a2a;
+      border-radius: 5px;
+      text-align: right;
+      padding: 10px;
+      font-size: 1.2em;
+    }
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+    button {
+      height: 50px;
+      font-size: 1em;
+      border: none;
+      border-radius: 5px;
+      background: #d3b0b0;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    button:hover {
+      background: #e3d8d8;
+    }
+    .equal {
+      grid-column: span 2;
+      background: #4caf50;
+      color: #fff;
+    }
+    .equal:hover {
+      background: #45a049;
+    }
+  </style>
+</head>
+<body>
+  <div class="calculator">
+    <div class="display">0</div>
+    <div class="buttons">
+      <button>C</button>
+      <button>/</button>
+      <button>*</button>
+      <button>-</button>
+      <button>7</button>
+      <button>8</button>
+      <button>9</button>
+      <button>+</button>
+      <button>4</button>
+      <button>5</button>
+      <button>6</button>
+      <button>.</button>
+      <button>1</button>
+      <button>2</button>
+      <button>3</button>
+      <button class="equal">=</button>
+      <button>0</button>
+      <script>
+  const display = document.querySelector('.display');
+  const buttons = document.querySelectorAll('button');
+
+  buttons.forEach(button => {
+    button.addEventListener('click', () => {
+      const value = button.textContent;
+
+      if (value === 'C') 
+      {
+        display.textContent = '0';
+      } else if (value === '=') {
+        try {
+          display.textContent = eval(display.textContent);
+        } catch {
+          display.textContent = 'Error';
+        }
+      } else {
+        if (display.textContent === '0') {
+          display.textContent = value;
+        } else {
+          display.textContent += value;
+        }
+      }
+    });
+  });
+</script>
+    </div>
+  </div>
+</body>
+</html>
